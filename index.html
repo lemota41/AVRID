@@ -1,386 +1,541 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>AVRID 1.3</title>
-  <style>
-    :root {
-      --red: #ff303b;
-      --dark: #090909;
-      --panel: #151515;
-      --muted: #929292;
-      --line: #302020;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #351014 0, #100b0c 32%, #070707 75%);
-      color: #f4f4f4;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    header {
-      padding: 22px 20px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { font-size: 25px; font-weight: 800; letter-spacing: 5px; }
-    .brand span { color: var(--red); }
-    .status { color: #ff777d; font-size: 11px; letter-spacing: 2px; }
-    main { width: min(760px, 100%); margin: auto; padding: 20px; }
-    .core-area {
-      display: grid;
-      place-items: center;
-      padding: 25px 0 18px;
-    }
-    .core {
-      width: 142px;
-      height: 142px;
-      border-radius: 50%;
-      border: 2px solid #ff3945;
-      box-shadow: 0 0 18px #ff263c, inset 0 0 25px #a30c1b;
-      display: grid;
-      place-items: center;
-      position: relative;
-      animation: pulse 3s ease-in-out infinite;
-    }
-    .core:before, .core:after {
-      content: "";
-      position: absolute;
-      border: 1px solid #ff5660;
-      border-radius: 50%;
-    }
-    .core:before { inset: 12px; }
-    .core:after { inset: 25px; border-style: dashed; }
-    .core strong { color: white; font-size: 25px; letter-spacing: 3px; z-index: 1; }
-    @keyframes pulse {
-      0%,100% { transform: scale(1); box-shadow: 0 0 15px #ff263c, inset 0 0 20px #a30c1b; }
-      50% { transform: scale(1.045); box-shadow: 0 0 32px #ff263c, inset 0 0 28px #a30c1b; }
-    }
-    .center { text-align: center; }
-    .sub { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
-    .panel {
-      background: rgba(20,20,20,.94);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 16px;
-      margin: 14px 0;
-    }
-    h2 { font-size: 14px; letter-spacing: 2px; color: #ff6870; margin: 0 0 13px; }
-    #chat {
-      height: 190px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-    }
-    .message { padding: 10px 12px; border-radius: 10px; max-width: 92%; line-height: 1.45; }
-    .avrid { background: #271316; border-left: 2px solid var(--red); align-self: flex-start; }
-    .user { background: #242424; border-right: 2px solid #777; align-self: flex-end; }
-    .input-row { display: flex; gap: 8px; margin-top: 12px; }
-    input, button {
-      font: inherit;
-      border-radius: 10px;
-    }
-    input {
-      min-width: 0;
-      flex: 1;
-      background: #090909;
-      border: 1px solid #444;
-      color: white;
-      padding: 13px;
-      outline: none;
-    }
-    input:focus { border-color: var(--red); }
-    button {
-      border: 1px solid #a51c27;
-      background: #8e1721;
-      color: white;
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-    button.secondary { background: #202020; border-color: #444; }
-    button:active { transform: scale(.98); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .actions button { flex: 1; min-width: 110px; }
-    .event {
-      padding: 10px;
-      background: #101010;
-      border: 1px solid #333;
-      border-radius: 9px;
-      margin: 8px 0;
-      font-size: 13px;
-    }
-    .event strong { color: #ff6870; }
-    .small { font-size: 11px; color: var(--muted); line-height: 1.5; }
-    footer { text-align: center; padding: 20px; color: #666; font-size: 10px; letter-spacing: 2px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>AVRID 1.5</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #260909 0%, #090909 55%, #000 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.logo {
+  color: #ff3030;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #ff0000;
+}
+
+.version {
+  color: #9b7777;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.core {
+  width: 210px;
+  height: 210px;
+  margin: 55px 0 35px;
+  border-radius: 50%;
+  border: 2px solid #a51b1b;
+  box-shadow: 0 0 25px #a00000, inset 0 0 30px #530000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: .3s;
+}
+
+.core::before,
+.core::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ff3030;
+  border-radius: 50%;
+  inset: 14px;
+  animation: pulse 3s infinite;
+}
+
+.core::after {
+  inset: 30px;
+  animation-delay: 1s;
+}
+
+.core.active {
+  box-shadow: 0 0 55px #ff1616, inset 0 0 45px #a00000;
+  transform: scale(1.04);
+}
+
+.core.speaking {
+  animation: speak .45s infinite alternate;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: .3; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes speak {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.core-icon {
+  color: #ff3b3b;
+  font-size: 48px;
+  z-index: 2;
+  text-shadow: 0 0 20px red;
+}
+
+.status {
+  color: #ff4545;
+  font-size: 13px;
+  letter-spacing: 3px;
+  min-height: 20px;
+}
+
+.description {
+  color: #8d7777;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.mic {
+  margin-top: 35px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 1px solid #ff3030;
+  background: #210606;
+  color: white;
+  font-size: 28px;
+  box-shadow: 0 0 20px #850000;
+  cursor: pointer;
+}
+
+.mic:active {
+  transform: scale(.94);
+}
+
+.footer {
+  position: absolute;
+  bottom: 22px;
+  color: #594040;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="brand">AV<span>R</span>ID</div>
-    <div class="status" id="status">● SISTEMA LOCAL</div>
-  </header>
+<div class="app">
 
-  <main>
-    <section class="core-area">
-      <div class="core"><strong>AVRID</strong></div>
-    </section>
-    <div class="center">
-      <div class="sub">ASISTENTE PERSONAL · VERSIÓN 1.3</div>
-      <p id="greeting">Sistema iniciado. Esperando instrucciones.</p>
-    </div>
+  <div class="logo">AVRID</div>
+  <div class="version">VERSION 1.5 — CHATPRO</div>
 
-    <section class="panel">
-      <h2>INTERFAZ DE COMUNICACIÓN</h2>
-      <div id="chat" aria-live="polite">
-        <div class="message avrid">AVRID en línea. ¿En qué puedo ayudarte?</div>
-      </div>
-      <div class="input-row">
-        <input id="command" placeholder="Escribe un comando..." autocomplete="off">
-        <button id="send">Enviar</button>
-      </div>
-      <div class="actions" style="margin-top:10px">
-        <button class="secondary" id="listen">🎙 Hablar</button>
-        <button class="secondary" id="voice">🔊 Voz: activada</button>
-      </div>
-    </section>
+  <div class="core" id="core">
+    <div class="core-icon">◈</div>
+  </div>
 
-    <section class="panel">
-      <h2>CALENDARIO AVRID</h2>
-      <div class="input-row">
-        <input id="eventTitle" placeholder="Nombre del evento">
-      </div>
-      <div class="input-row">
-        <input id="eventDate" type="date" aria-label="Fecha del evento">
-        <input id="eventTime" type="time" aria-label="Hora del evento">
-      </div>
-      <div class="actions" style="margin-top:10px">
-        <button id="addEvent">+ Crear evento</button>
-        <button class="secondary" id="exportCalendar">Exportar .ics</button>
-      </div>
-      <div id="events"></div>
-      <p class="small">Los eventos se guardan en este navegador. La exportación .ics permite importarlos manualmente en Apple Calendar.</p>
-    </section>
+  <div class="status" id="status">SISTEMA PREPARADO</div>
+  <div class="description" id="description">
+    Pulsa el micrófono para hablar con AVRID
+  </div>
 
-    <section class="panel">
-      <h2>MEMORIA LOCAL</h2>
-      <p id="memoryCount" class="small">Memoria disponible en este dispositivo.</p>
-      <div class="actions">
-        <button class="secondary" id="showMemory">Ver memoria</button>
-        <button class="secondary" id="clearMemory">Borrar memoria</button>
-      </div>
-    </section>
+  <button class="mic" id="mic" aria-label="Activar voz">🎙</button>
 
-    <section class="panel">
-      <h2>ESTADO DEL SISTEMA</h2>
-      <p class="small">Interfaz: activa<br>Memoria: almacenamiento local<br>Calendario: local<br>IA online: servidor pendiente de configurar</p>
-    </section>
-  </main>
-  <footer>AVRID 1.3 · PERSONAL ASSISTANT SYSTEM</footer>
+  <div class="footer">CHATPRO SYSTEM · VOICE INTERFACE</div>
+</div>
 
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const get = (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-    catch { return fallback; }
+/* =================================
+   AVRID 1.5 — CHATPRO
+   Motor conversacional local
+================================= */
+
+const statusText = document.getElementById("status");
+const description = document.getElementById("description");
+const core = document.getElementById("core");
+const mic = document.getElementById("mic");
+
+const STORAGE_KEY = "avrid_chatpro_memory";
+
+let memory = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let recognition = null;
+let listening = false;
+let speaking = false;
+let lastTopic = "";
+
+function setStatus(status, descriptionText) {
+  statusText.textContent = status;
+  description.textContent = descriptionText;
+}
+
+function saveMemory(role, text) {
+  memory.push({
+    role,
+    text,
+    time: new Date().toISOString()
+  });
+
+  memory = memory.slice(-30);
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(memory));
+  } catch (error) {
+    console.warn("No se pudo guardar la memoria", error);
+  }
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    setStatus("VOZ NO DISPONIBLE", "Este navegador no permite reproducir voz.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const message = new SpeechSynthesisUtterance(text);
+  message.lang = "es-CO";
+  message.rate = 0.92;
+  message.pitch = 0.85;
+
+  const voices = window.speechSynthesis.getVoices();
+  const spanishVoices = voices.filter(v =>
+    v.lang.toLowerCase().startsWith("es")
+  );
+
+  const preferredVoice = spanishVoices.find(v =>
+    /male|masculino|jorge|diego|andres|andrés/i.test(v.name)
+  );
+
+  if (preferredVoice) {
+    message.voice = preferredVoice;
+  } else if (spanishVoices.length) {
+    message.voice = spanishVoices[0];
+  }
+
+  message.onstart = () => {
+    speaking = true;
+    core.classList.add("speaking");
+    setStatus("AVRID HABLANDO", "ChatPro está respondiendo");
   };
-  const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
-  let memories = get("avrid_memories", []);
-  let events = get("avrid_events", []);
-  let voiceEnabled = true;
+  message.onend = () => {
+    speaking = false;
+    core.classList.remove("speaking");
+    setStatus("SISTEMA PREPARADO", "Puedes continuar hablando");
+  };
 
-  function addMessage(text, who = "avrid") {
-    const item = document.createElement("div");
-    item.className = "message " + who;
-    item.textContent = text;
-    $("chat").appendChild(item);
-    $("chat").scrollTop = $("chat").scrollHeight;
+  message.onerror = () => {
+    speaking = false;
+    core.classList.remove("speaking");
+    setStatus("ERROR DE VOZ", "No se pudo reproducir la respuesta");
+  };
+
+  window.speechSynthesis.speak(message);
+}
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿?¡!,.;:]/g, "")
+    .trim();
+}
+
+/* =================================
+   MEMORIA Y CONTEXTO
+================================= */
+
+function getLastMessages() {
+  return memory.slice(-8);
+}
+
+function rememberPersonalInfo(text) {
+  const match = text.match(
+    /(?:mi nombre es|me llamo|recuerda que me llamo)\s+(.+)/i
+  );
+
+  if (match) {
+    localStorage.setItem("avrid_user_name", match[1].trim());
+    return "Entendido. Recordaré que tu nombre es " + match[1].trim();
   }
 
-  function speak(text) {
-    if (!voiceEnabled || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "es-ES";
-    utterance.pitch = 0.82;
-    utterance.rate = 0.94;
-    const voices = window.speechSynthesis.getVoices();
-    const spanish = voices.find(v => v.lang.toLowerCase().startsWith("es"));
-    if (spanish) utterance.voice = spanish;
-    window.speechSynthesis.speak(utterance);
+  return null;
+}
+
+/* =================================
+   CALENDARIO APPLE
+================================= */
+
+function openAppleCalendar() {
+  speak("Abriendo tu calendario de Apple.");
+  setTimeout(() => {
+    window.location.href = "calshow:";
+  }, 500);
+}
+
+function openCalendarShortcut() {
+  const shortcutName = "AVRID CALENDARIO";
+  speak("Voy a consultar tus próximos eventos.");
+  setTimeout(() => {
+    window.location.href =
+      "shortcuts://run-shortcut?name=" +
+      encodeURIComponent(shortcutName);
+  }, 700);
+}
+
+/* =================================
+   MOTOR CHATPRO
+================================= */
+
+function chatPro(rawText) {
+  const text = normalize(rawText);
+
+  saveMemory("user", rawText);
+
+  const personalInfo = rememberPersonalInfo(rawText);
+
+  if (personalInfo) return personalInfo;
+
+  if (
+    text.includes("abre calendario") ||
+    text.includes("abrir calendario") ||
+    text.includes("abre mi calendario")
+  ) {
+    setTimeout(openAppleCalendar, 100);
+    return "Claro. Voy a abrir Apple Calendar.";
   }
 
-  function reply(text) {
-    addMessage(text);
-    speak(text);
+  if (
+    text.includes("proximos eventos") ||
+    text.includes("que eventos tengo") ||
+    text.includes("mis eventos") ||
+    text.includes("que tengo en el calendario")
+  ) {
+    setTimeout(openCalendarShortcut, 100);
+    return "Voy a iniciar el atajo que consulta tus próximos eventos.";
   }
 
-  function renderEvents() {
-    $("events").replaceChildren();
-    if (!events.length) {
-      const empty = document.createElement("p");
-      empty.className = "small";
-      empty.textContent = "No hay eventos guardados.";
-      $("events").appendChild(empty);
-      return;
+  if (
+    text.includes("hola") ||
+    text.includes("buenos dias") ||
+    text.includes("buenas tardes") ||
+    text.includes("buenas noches")
+  ) {
+    return "Hola. ChatPro está activo. ¿En qué puedo ayudarte?";
+  }
+
+  if (
+    text.includes("como estas") ||
+    text.includes("como te encuentras")
+  ) {
+    return "Todos mis sistemas están funcionando. Estoy preparado para ayudarte.";
+  }
+
+  if (
+    text.includes("que hora es") ||
+    text.includes("dime la hora")
+  ) {
+    return "Son las " + new Date().toLocaleTimeString("es-CO", {
+      hour: "2-digit",
+      minute: "2-digit"
+    }) + ".";
+  }
+
+  if (
+    text.includes("que fecha es") ||
+    text.includes("que dia es hoy") ||
+    text.includes("dime la fecha")
+  ) {
+    return "Hoy es " + new Date().toLocaleDateString("es-CO", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }) + ".";
+  }
+
+  if (
+    text.includes("quien eres") ||
+    text.includes("que eres")
+  ) {
+    return "Soy AVRID, tu asistente personal. ChatPro es mi motor conversacional local.";
+  }
+
+  if (
+    text.includes("que recuerdas") ||
+    text.includes("que sabes de mi")
+  ) {
+    const name = localStorage.getItem("avrid_user_name");
+    const recent = getLastMessages().filter(m => m.role === "user");
+
+    let answer = name
+      ? "Recuerdo que tu nombre es " + name + ". "
+      : "Todavía no me has dicho tu nombre. ";
+
+    answer += "También conservo hasta treinta mensajes recientes en la memoria de este dispositivo.";
+
+    if (recent.length) {
+      answer += " Hemos hablado recientemente de " +
+        recent[recent.length - 1].text + ".";
     }
-    events.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
-    events.forEach((event, index) => {
-      const row = document.createElement("div");
-      row.className = "event";
-      const title = document.createElement("strong");
-      title.textContent = event.title;
-      const detail = document.createElement("span");
-      detail.textContent = " · " + event.date + " · " + (event.time || "Sin hora");
-      const remove = document.createElement("button");
-      remove.className = "secondary";
-      remove.textContent = "Eliminar";
-      remove.style.float = "right";
-      remove.addEventListener("click", () => {
-        events.splice(index, 1);
-        save("avrid_events", events);
-        renderEvents();
-      });
-      row.append(title, detail, remove);
-      $("events").appendChild(row);
-    });
+
+    return answer;
   }
 
-  function updateMemoryCount() {
-    $("memoryCount").textContent = memories.length + " recuerdo(s) guardado(s) en este dispositivo.";
+  if (
+    text.includes("que puedes hacer") ||
+    text.includes("ayuda") ||
+    text.includes("tus funciones")
+  ) {
+    return "Puedo conversar mediante voz, recordar información local, decirte la hora y la fecha, abrir Apple Calendar e iniciar el atajo de próximos eventos.";
   }
 
-  function processCommand(raw) {
-    const command = raw.trim();
-    if (!command) return;
-    addMessage(command, "user");
-    $("command").value = "";
-    const lower = command.toLowerCase();
-    let answer = "";
+  if (
+    text.includes("gracias") ||
+    text.includes("muchas gracias")
+  ) {
+    return "Con gusto. Estoy aquí para ayudarte.";
+  }
 
-    if (lower.includes("hola") || lower.includes("buenos días")) {
-      answer = "Hola. AVRID está preparado para ayudarte.";
-    } else if (lower.includes("hora")) {
-      answer = "La hora actual es " + new Date().toLocaleTimeString("es-CO", {hour:"2-digit", minute:"2-digit"}) + ".";
-    } else if (lower.includes("fecha") || lower.includes("día es")) {
-      answer = "Hoy es " + new Date().toLocaleDateString("es-CO", {weekday:"long", year:"numeric", month:"long", day:"numeric"}) + ".";
-    } else if (lower.startsWith("recuerda ")) {
-      const memory = command.slice(9).trim();
-      if (memory) {
-        memories.push(memory);
-        save("avrid_memories", memories);
-        updateMemoryCount();
-        answer = "Información guardada en mi memoria local.";
-      } else answer = "Dime qué quieres que recuerde.";
-    } else if (lower.includes("qué recuerdas") || lower.includes("que recuerdas")) {
-      answer = memories.length ? "Tengo " + memories.length + " recuerdo(s). Pulsa Ver memoria para consultarlos." : "Todavía no tengo recuerdos guardados.";
-    } else if (lower.includes("calendario") || lower.includes("eventos")) {
-      answer = events.length ? "Tienes " + events.length + " evento(s) guardado(s) en tu calendario." : "Tu calendario está vacío.";
-    } else if (lower.includes("ayuda")) {
-      answer = "Puedes pedirme la hora, la fecha, consultar tu calendario o escribir: recuerda seguido de la información.";
+  if (
+    text.includes("adios") ||
+    text.includes("hasta luego")
+  ) {
+    return "Hasta luego. AVRID queda preparado.";
+  }
+
+  if (text.includes("recuerdas")) {
+    return "Puedo consultar nuestra memoria local. Dime qué información quieres que busque.";
+  }
+
+  if (text.includes("porque") || text.includes("por que")) {
+    return "Cuéntame un poco más para entender mejor lo que quieres saber.";
+  }
+
+  if (text.includes("explicame") || text.includes("explica")) {
+    return "Claro. Dime qué tema quieres que te explique y lo analizaremos paso a paso.";
+  }
+
+  if (text.includes("continua") || text.includes("sigue")) {
+    if (lastTopic) {
+      return "Podemos continuar con " + lastTopic + ". Dime qué parte quieres desarrollar.";
+    }
+    return "Claro. ¿Qué tema quieres que continuemos?";
+  }
+
+  lastTopic = rawText;
+
+  return "Te he escuchado. Todavía no tengo un modelo de inteligencia artificial conectado, pero puedo conservar el contexto de nuestra conversación. ¿Puedes darme un poco más de información?";
+}
+
+/* =================================
+   RECONOCIMIENTO DE VOZ
+================================= */
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "es-CO";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    core.classList.add("active");
+    setStatus("ESCUCHANDO", "Habla ahora");
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    const answer = chatPro(transcript);
+
+    saveMemory("assistant", answer);
+    speak(answer);
+  };
+
+  recognition.onerror = (event) => {
+    listening = false;
+    core.classList.remove("active");
+
+    if (event.error === "not-allowed") {
+      setStatus("MICRÓFONO BLOQUEADO", "Permite el acceso al micrófono en Safari.");
+    } else if (event.error === "no-speech") {
+      setStatus("NO TE ESCUCHÉ", "Pulsa el micrófono e inténtalo otra vez.");
     } else {
-      answer = "Todavía no tengo una respuesta inteligente conectada. Mis comandos locales funcionan sin una API externa. La conexión de IA se añadirá cuando configuremos el servidor.";
+      setStatus("ERROR DE RECONOCIMIENTO", "Intenta iniciar la escucha de nuevo.");
     }
-    reply(answer);
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    core.classList.remove("active");
+
+    if (!speaking) {
+      setStatus("SISTEMA PREPARADO", "Pulsa el micrófono para hablar");
+    }
+  };
+} else {
+  setStatus("VOZ NO COMPATIBLE", "Prueba AVRID desde Safari en un dispositivo compatible.");
+}
+
+/* =================================
+   BOTÓN PRINCIPAL
+================================= */
+
+mic.addEventListener("click", () => {
+  if (!recognition) {
+    setStatus("VOZ NO DISPONIBLE", "Este navegador no admite reconocimiento de voz.");
+    return;
   }
 
-  $("send").addEventListener("click", () => processCommand($("command").value));
-  $("command").addEventListener("keydown", e => {
-    if (e.key === "Enter") processCommand($("command").value);
-  });
+  if (listening) {
+    recognition.stop();
+    return;
+  }
 
-  $("voice").addEventListener("click", () => {
-    voiceEnabled = !voiceEnabled;
-    $("voice").textContent = voiceEnabled ? "🔊 Voz: activada" : "🔇 Voz: desactivada";
-    if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
-  });
+  window.speechSynthesis.cancel();
 
-  $("listen").addEventListener("click", () => {
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) {
-      reply("El reconocimiento de voz no está disponible en este navegador. Puedes escribir tus comandos.");
-      return;
-    }
-    const recognition = new Recognition();
-    recognition.lang = "es-CO";
-    recognition.interimResults = false;
-    recognition.onstart = () => $("status").textContent = "● ESCUCHANDO";
-    recognition.onend = () => $("status").textContent = "● SISTEMA LOCAL";
-    recognition.onerror = () => reply("No pude reconocer la voz. Comprueba los permisos del micrófono e inténtalo otra vez.");
-    recognition.onresult = event => processCommand(event.results[0][0].transcript);
+  try {
     recognition.start();
-  });
+  } catch (error) {
+    setStatus("ESPERA UN MOMENTO", "El sistema de voz se está preparando.");
+  }
+});
 
-  $("addEvent").addEventListener("click", () => {
-    const title = $("eventTitle").value.trim();
-    const date = $("eventDate").value;
-    const time = $("eventTime").value;
-    if (!title || !date) {
-      reply("Escribe un nombre y una fecha para el evento.");
-      return;
-    }
-    events.push({title, date, time});
-    save("avrid_events", events);
-    $("eventTitle").value = "";
-    $("eventDate").value = "";
-    $("eventTime").value = "";
-    renderEvents();
-    reply("Evento guardado en tu calendario AVRID.");
-  });
+/* =================================
+   INICIO
+================================= */
 
-  $("exportCalendar").addEventListener("click", () => {
-    if (!events.length) {
-      reply("No hay eventos para exportar.");
-      return;
-    }
-    const formatDate = (date, time) => {
-      const d = (date || "").replaceAll("-", "");
-      const t = (time || "09:00").replace(":", "") + "00";
-      return d + "T" + t;
-    };
-    const escapeICS = s => s.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AVRID//Calendar//ES"];
-    events.forEach((event, i) => {
-      lines.push("BEGIN:VEVENT");
-      lines.push("UID:avrid-" + Date.now() + "-" + i + "@avrid.local");
-      lines.push("DTSTART:" + formatDate(event.date, event.time));
-      lines.push("SUMMARY:" + escapeICS(event.title));
-      lines.push("END:VEVENT");
-    });
-    lines.push("END:VCALENDAR");
-    const blob = new Blob([lines.join("\r\n")], {type:"text/calendar;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "AVRID-calendar.ics";
-    link.click();
-    URL.revokeObjectURL(url);
-    reply("Archivo de calendario preparado. Puedes importarlo en Apple Calendar.");
-  });
+window.speechSynthesis?.getVoices();
 
-  $("showMemory").addEventListener("click", () => {
-    reply(memories.length ? "Tus recuerdos son: " + memories.join(". ") : "No hay recuerdos guardados.");
-  });
-  $("clearMemory").addEventListener("click", () => {
-    memories = [];
-    save("avrid_memories", memories);
-    updateMemoryCount();
-    reply("La memoria local de AVRID se ha vaciado.");
-  });
-
-  renderEvents();
-  updateMemoryCount();
-  $("greeting").textContent = "Sistema iniciado. " + new Date().toLocaleDateString("es-CO");
-})();
+setStatus("SISTEMA PREPARADO", "ChatPro está listo para escucharte");
 </script>
 </body>
 </html>
