@@ -1,39 +1,39 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>AVRID 1.5</title>
+<title>AVRID 1.6</title>
 
 <style>
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at center, #260909 0%, #090909 55%, #000 100%);
+  background: radial-gradient(circle at center, #280909, #090909 60%, #000);
   color: white;
   font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .app {
+  min-height: 100vh;
   width: 100%;
   max-width: 500px;
-  min-height: 100vh;
+  margin: auto;
+  padding: 25px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 25px;
   text-align: center;
 }
 
@@ -42,27 +42,27 @@ body {
   font-size: 38px;
   font-weight: bold;
   letter-spacing: 8px;
-  text-shadow: 0 0 20px #ff0000;
+  text-shadow: 0 0 20px red;
 }
 
 .version {
-  color: #9b7777;
-  font-size: 11px;
+  color: #987575;
+  font-size: 10px;
   letter-spacing: 4px;
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 .core {
-  width: 210px;
-  height: 210px;
-  margin: 55px 0 35px;
-  border-radius: 50%;
+  width: 205px;
+  height: 205px;
   border: 2px solid #a51b1b;
-  box-shadow: 0 0 25px #a00000, inset 0 0 30px #530000;
+  border-radius: 50%;
+  margin: 48px 0 35px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   position: relative;
+  box-shadow: 0 0 25px #850000, inset 0 0 30px #530000;
   transition: .3s;
 }
 
@@ -82,12 +82,12 @@ body {
 }
 
 .core.active {
-  box-shadow: 0 0 55px #ff1616, inset 0 0 45px #a00000;
+  box-shadow: 0 0 55px red, inset 0 0 40px #a00000;
   transform: scale(1.04);
 }
 
 .core.speaking {
-  animation: speak .45s infinite alternate;
+  animation: speaking .4s infinite alternate;
 }
 
 @keyframes pulse {
@@ -95,55 +95,69 @@ body {
   50% { transform: scale(1.12); opacity: 1; }
 }
 
-@keyframes speak {
+@keyframes speaking {
   from { transform: scale(1); }
   to { transform: scale(1.07); }
 }
 
 .core-icon {
-  color: #ff3b3b;
-  font-size: 48px;
   z-index: 2;
+  color: #ff4545;
+  font-size: 48px;
   text-shadow: 0 0 20px red;
 }
 
 .status {
-  color: #ff4545;
-  font-size: 13px;
-  letter-spacing: 3px;
   min-height: 20px;
+  color: #ff4545;
+  font-size: 12px;
+  letter-spacing: 3px;
 }
 
 .description {
-  color: #8d7777;
+  color: #9c8585;
   font-size: 12px;
   margin-top: 12px;
+  min-height: 18px;
 }
 
-.mic {
+.voice-button {
+  width: 88px;
+  height: 88px;
   margin-top: 35px;
-  width: 75px;
-  height: 75px;
   border-radius: 50%;
-  border: 1px solid #ff3030;
-  background: #210606;
+  border: 2px solid #ff3434;
+  background: radial-gradient(circle, #661010, #210606);
   color: white;
-  font-size: 28px;
-  box-shadow: 0 0 20px #850000;
+  font-size: 34px;
+  box-shadow: 0 0 25px #a00000;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.mic:active {
-  transform: scale(.94);
+.voice-button.holding {
+  background: #a31313;
+  transform: scale(1.12);
+  box-shadow: 0 0 45px red;
+}
+
+.voice-instruction {
+  margin-top: 17px;
+  color: #a98b8b;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 .footer {
-  position: absolute;
-  bottom: 22px;
-  color: #594040;
-  font-size: 10px;
+  position: fixed;
+  bottom: 20px;
+  color: #654747;
+  font-size: 9px;
   letter-spacing: 2px;
 }
+
 </style>
 </head>
 
@@ -151,65 +165,99 @@ body {
 <div class="app">
 
   <div class="logo">AVRID</div>
-  <div class="version">VERSION 1.5 — CHATPRO</div>
+  <div class="version">VERSION 1.6 — CHATPRO</div>
 
   <div class="core" id="core">
     <div class="core-icon">◈</div>
   </div>
 
   <div class="status" id="status">SISTEMA PREPARADO</div>
+
   <div class="description" id="description">
-    Pulsa el micrófono para hablar con AVRID
+    ChatPro está esperando
   </div>
 
-  <button class="mic" id="mic" aria-label="Activar voz">🎙</button>
+  <button class="voice-button" id="voiceButton"
+    aria-label="Mantener presionado para hablar">
+    🎙️
+  </button>
 
-  <div class="footer">CHATPRO SYSTEM · VOICE INTERFACE</div>
+  <div class="voice-instruction" id="instruction">
+    MANTÉN PRESIONADO PARA HABLAR
+  </div>
+
+  <div class="footer">AVRID · CHATPRO · 1.6</div>
+
 </div>
 
 <script>
-/* =================================
-   AVRID 1.5 — CHATPRO
-   Motor conversacional local
-================================= */
+/* =====================================
+   AVRID 1.6 — CHATPRO
+   MOTOR DE CONVERSACIÓN LOCAL
+===================================== */
 
+const core = document.getElementById("core");
 const statusText = document.getElementById("status");
 const description = document.getElementById("description");
-const core = document.getElementById("core");
-const mic = document.getElementById("mic");
+const voiceButton = document.getElementById("voiceButton");
+const instruction = document.getElementById("instruction");
 
-const STORAGE_KEY = "avrid_chatpro_memory";
+const MEMORY_KEY = "avrid_chatpro_memory";
+const NAME_KEY = "avrid_user_name";
 
-let memory = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let memory = [];
+
+try {
+  memory = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+  if (!Array.isArray(memory)) memory = [];
+} catch {
+  memory = [];
+}
+
 let recognition = null;
-let listening = false;
-let speaking = false;
+let isHolding = false;
+let isListening = false;
+let isSpeaking = false;
+let pendingText = "";
+let recognitionEnded = true;
 let lastTopic = "";
 
-function setStatus(status, descriptionText) {
-  statusText.textContent = status;
-  description.textContent = descriptionText;
+function status(name, detail) {
+  statusText.textContent = name;
+  description.textContent = detail;
 }
 
 function saveMemory(role, text) {
   memory.push({
     role,
     text,
-    time: new Date().toISOString()
+    date: new Date().toISOString()
   });
 
   memory = memory.slice(-30);
 
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(memory));
+    localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
   } catch (error) {
-    console.warn("No se pudo guardar la memoria", error);
+    console.warn("Memoria no disponible", error);
   }
 }
 
+function normalize(text) {
+  return text.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿?¡!,.;:]/g, "")
+    .trim();
+}
+
+/* =====================================
+   SISTEMA DE VOZ
+===================================== */
+
 function speak(text) {
   if (!("speechSynthesis" in window)) {
-    setStatus("VOZ NO DISPONIBLE", "Este navegador no permite reproducir voz.");
+    status("VOZ NO DISPONIBLE", "Tu navegador no permite hablar.");
     return;
   }
 
@@ -217,116 +265,161 @@ function speak(text) {
 
   const message = new SpeechSynthesisUtterance(text);
   message.lang = "es-CO";
-  message.rate = 0.92;
+  message.rate = 0.93;
   message.pitch = 0.85;
 
   const voices = window.speechSynthesis.getVoices();
-  const spanishVoices = voices.filter(v =>
-    v.lang.toLowerCase().startsWith("es")
+
+  const spanishVoices = voices.filter(voice =>
+    voice.lang.toLowerCase().startsWith("es")
   );
 
-  const preferredVoice = spanishVoices.find(v =>
-    /male|masculino|jorge|diego|andres|andrés/i.test(v.name)
+  const preferred = spanishVoices.find(voice =>
+    /male|masculino|jorge|diego|andres|andrés/i.test(voice.name)
   );
 
-  if (preferredVoice) {
-    message.voice = preferredVoice;
-  } else if (spanishVoices.length) {
+  if (preferred) {
+    message.voice = preferred;
+  } else if (spanishVoices.length > 0) {
     message.voice = spanishVoices[0];
   }
 
   message.onstart = () => {
-    speaking = true;
+    isSpeaking = true;
     core.classList.add("speaking");
-    setStatus("AVRID HABLANDO", "ChatPro está respondiendo");
+    status("AVRID HABLANDO", "ChatPro está respondiendo");
   };
 
   message.onend = () => {
-    speaking = false;
+    isSpeaking = false;
     core.classList.remove("speaking");
-    setStatus("SISTEMA PREPARADO", "Puedes continuar hablando");
+    status("SISTEMA PREPARADO", "Mantén presionado para hablar");
   };
 
   message.onerror = () => {
-    speaking = false;
+    isSpeaking = false;
     core.classList.remove("speaking");
-    setStatus("ERROR DE VOZ", "No se pudo reproducir la respuesta");
+    status("ERROR DE VOZ", "No se pudo reproducir la respuesta");
   };
 
   window.speechSynthesis.speak(message);
 }
 
-function normalize(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[¿?¡!,.;:]/g, "")
-    .trim();
-}
+/* =====================================
+   MEMORIA PERSONAL
+===================================== */
 
-/* =================================
-   MEMORIA Y CONTEXTO
-================================= */
+function rememberInformation(text) {
+  const patterns = [
+    /mi nombre es (.+)/i,
+    /me llamo (.+)/i,
+    /recuerda que me llamo (.+)/i
+  ];
 
-function getLastMessages() {
-  return memory.slice(-8);
-}
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
 
-function rememberPersonalInfo(text) {
-  const match = text.match(
-    /(?:mi nombre es|me llamo|recuerda que me llamo)\s+(.+)/i
+    if (match) {
+      const name = match[1].trim();
+      localStorage.setItem(NAME_KEY, name);
+      return "Entendido. Recordaré que te llamas " + name + ".";
+    }
+  }
+
+  const favorite = text.match(
+    /mi (juego|anime|color|animal) favorito es (.+)/i
   );
 
-  if (match) {
-    localStorage.setItem("avrid_user_name", match[1].trim());
-    return "Entendido. Recordaré que tu nombre es " + match[1].trim();
+  if (favorite) {
+    const key = "avrid_favorite_" + favorite[1].toLowerCase();
+    localStorage.setItem(key, favorite[2].trim());
+
+    return "Lo recordaré. Tu " + favorite[1] +
+      " favorito es " + favorite[2] + ".";
   }
 
   return null;
 }
 
-/* =================================
-   CALENDARIO APPLE
-================================= */
+/* =====================================
+   CONTEXTO
+===================================== */
 
-function openAppleCalendar() {
-  speak("Abriendo tu calendario de Apple.");
-  setTimeout(() => {
-    window.location.href = "calshow:";
-  }, 500);
+function recentConversation() {
+  return memory.slice(-8);
 }
 
-function openCalendarShortcut() {
-  const shortcutName = "AVRID CALENDARIO";
-  speak("Voy a consultar tus próximos eventos.");
+function answerMemory() {
+  const name = localStorage.getItem(NAME_KEY);
+  const recent = recentConversation();
+
+  let answer = name
+    ? "Recuerdo que te llamas " + name + ". "
+    : "Todavía no conozco tu nombre. ";
+
+  const favorites = ["juego", "anime", "color", "animal"];
+
+  for (const item of favorites) {
+    const value = localStorage.getItem("avrid_favorite_" + item);
+
+    if (value) {
+      answer += "Tu " + item + " favorito es " + value + ". ";
+    }
+  }
+
+  const lastUserMessage = [...recent]
+    .reverse()
+    .find(item => item.role === "user");
+
+  if (lastUserMessage) {
+    answer += "Tu último mensaje fue sobre: " +
+      lastUserMessage.text + ".";
+  }
+
+  return answer;
+}
+
+/* =====================================
+   CALENDARIO
+===================================== */
+
+function openCalendar() {
+  speak("Voy a intentar abrir Apple Calendar.");
+
+  setTimeout(() => {
+    window.location.href = "calshow:";
+  }, 900);
+}
+
+function runCalendarShortcut() {
+  speak("Voy a iniciar tu atajo para consultar los próximos eventos.");
+
   setTimeout(() => {
     window.location.href =
       "shortcuts://run-shortcut?name=" +
-      encodeURIComponent(shortcutName);
-  }, 700);
+      encodeURIComponent("AVRID CALENDARIO");
+  }, 900);
 }
 
-/* =================================
-   MOTOR CHATPRO
-================================= */
+/* =====================================
+   CHATPRO — RESPUESTAS
+===================================== */
 
-function chatPro(rawText) {
-  const text = normalize(rawText);
+function chatPro(originalText) {
+  const text = normalize(originalText);
 
-  saveMemory("user", rawText);
+  saveMemory("user", originalText);
 
-  const personalInfo = rememberPersonalInfo(rawText);
-
-  if (personalInfo) return personalInfo;
+  const remembered = rememberInformation(originalText);
+  if (remembered) return remembered;
 
   if (
     text.includes("abre calendario") ||
-    text.includes("abrir calendario") ||
-    text.includes("abre mi calendario")
+    text.includes("abre mi calendario") ||
+    text.includes("abrir calendario")
   ) {
-    setTimeout(openAppleCalendar, 100);
-    return "Claro. Voy a abrir Apple Calendar.";
+    setTimeout(openCalendar, 100);
+    return "Claro. Voy a abrir tu calendario.";
   }
 
   if (
@@ -335,8 +428,8 @@ function chatPro(rawText) {
     text.includes("mis eventos") ||
     text.includes("que tengo en el calendario")
   ) {
-    setTimeout(openCalendarShortcut, 100);
-    return "Voy a iniciar el atajo que consulta tus próximos eventos.";
+    setTimeout(runCalendarShortcut, 100);
+    return "Voy a consultar los próximos eventos mediante tu atajo.";
   }
 
   if (
@@ -345,24 +438,33 @@ function chatPro(rawText) {
     text.includes("buenas tardes") ||
     text.includes("buenas noches")
   ) {
-    return "Hola. ChatPro está activo. ¿En qué puedo ayudarte?";
+    return "Hola. ChatPro está activo. ¿Qué hacemos hoy?";
   }
 
   if (
     text.includes("como estas") ||
     text.includes("como te encuentras")
   ) {
-    return "Todos mis sistemas están funcionando. Estoy preparado para ayudarte.";
+    return "Todos mis sistemas están preparados. ¿En qué puedo ayudarte?";
+  }
+
+  if (
+    text.includes("quien eres") ||
+    text.includes("que eres")
+  ) {
+    return "Soy AVRID, un asistente personal de voz. ChatPro es mi motor conversacional.";
   }
 
   if (
     text.includes("que hora es") ||
     text.includes("dime la hora")
   ) {
-    return "Son las " + new Date().toLocaleTimeString("es-CO", {
+    const time = new Date().toLocaleTimeString("es-CO", {
       hour: "2-digit",
       minute: "2-digit"
-    }) + ".";
+    });
+
+    return "Son las " + time + ".";
   }
 
   if (
@@ -370,40 +472,22 @@ function chatPro(rawText) {
     text.includes("que dia es hoy") ||
     text.includes("dime la fecha")
   ) {
-    return "Hoy es " + new Date().toLocaleDateString("es-CO", {
+    const date = new Date().toLocaleDateString("es-CO", {
       weekday: "long",
       day: "numeric",
       month: "long",
       year: "numeric"
-    }) + ".";
-  }
+    });
 
-  if (
-    text.includes("quien eres") ||
-    text.includes("que eres")
-  ) {
-    return "Soy AVRID, tu asistente personal. ChatPro es mi motor conversacional local.";
+    return "Hoy es " + date + ".";
   }
 
   if (
     text.includes("que recuerdas") ||
-    text.includes("que sabes de mi")
+    text.includes("que sabes de mi") ||
+    text.includes("que sabes sobre mi")
   ) {
-    const name = localStorage.getItem("avrid_user_name");
-    const recent = getLastMessages().filter(m => m.role === "user");
-
-    let answer = name
-      ? "Recuerdo que tu nombre es " + name + ". "
-      : "Todavía no me has dicho tu nombre. ";
-
-    answer += "También conservo hasta treinta mensajes recientes en la memoria de este dispositivo.";
-
-    if (recent.length) {
-      answer += " Hemos hablado recientemente de " +
-        recent[recent.length - 1].text + ".";
-    }
-
-    return answer;
+    return answerMemory();
   }
 
   if (
@@ -411,14 +495,11 @@ function chatPro(rawText) {
     text.includes("ayuda") ||
     text.includes("tus funciones")
   ) {
-    return "Puedo conversar mediante voz, recordar información local, decirte la hora y la fecha, abrir Apple Calendar e iniciar el atajo de próximos eventos.";
+    return "Puedo conversar por voz, guardar algunos datos en tu dispositivo, recordar mensajes recientes, decirte la hora, abrir Apple Calendar e iniciar tu atajo de eventos.";
   }
 
-  if (
-    text.includes("gracias") ||
-    text.includes("muchas gracias")
-  ) {
-    return "Con gusto. Estoy aquí para ayudarte.";
+  if (text.includes("gracias")) {
+    return "Con gusto. Estoy preparado para ayudarte.";
   }
 
   if (
@@ -428,33 +509,55 @@ function chatPro(rawText) {
     return "Hasta luego. AVRID queda preparado.";
   }
 
-  if (text.includes("recuerdas")) {
-    return "Puedo consultar nuestra memoria local. Dime qué información quieres que busque.";
-  }
-
-  if (text.includes("porque") || text.includes("por que")) {
-    return "Cuéntame un poco más para entender mejor lo que quieres saber.";
-  }
-
-  if (text.includes("explicame") || text.includes("explica")) {
-    return "Claro. Dime qué tema quieres que te explique y lo analizaremos paso a paso.";
-  }
-
-  if (text.includes("continua") || text.includes("sigue")) {
+  if (
+    text.includes("continua") ||
+    text.includes("sigue hablando")
+  ) {
     if (lastTopic) {
-      return "Podemos continuar con " + lastTopic + ". Dime qué parte quieres desarrollar.";
+      return "Estábamos hablando de " + lastTopic +
+        ". Podemos continuar desde ahí.";
     }
+
     return "Claro. ¿Qué tema quieres que continuemos?";
   }
 
-  lastTopic = rawText;
+  if (
+    text.includes("explicame") ||
+    text.includes("explica")
+  ) {
+    lastTopic = originalText;
+    return "Por supuesto. Dime qué parte quieres entender y te ayudaré paso a paso.";
+  }
 
-  return "Te he escuchado. Todavía no tengo un modelo de inteligencia artificial conectado, pero puedo conservar el contexto de nuestra conversación. ¿Puedes darme un poco más de información?";
+  if (
+    text.includes("no entiendo") ||
+    text.includes("no comprendo")
+  ) {
+    return "No hay problema. Podemos intentarlo de otra manera. ¿Qué parte te gustaría que explicara de nuevo?";
+  }
+
+  if (
+    text.includes("repite") ||
+    text.includes("otra vez")
+  ) {
+    return "Claro. Puedes repetirme tu pregunta y volveré a intentarlo.";
+  }
+
+  if (
+    text.includes("mi nombre") &&
+    localStorage.getItem(NAME_KEY)
+  ) {
+    return "Tu nombre es " + localStorage.getItem(NAME_KEY) + ".";
+  }
+
+  lastTopic = originalText;
+
+  return "Te escuché. Todavía no tengo un modelo de inteligencia artificial general conectado. Puedo utilizar la información que guardamos y responder a mis comandos. Cuéntame un poco más para ayudarte.";
 }
 
-/* =================================
+/* =====================================
    RECONOCIMIENTO DE VOZ
-================================= */
+===================================== */
 
 const SpeechRecognition =
   window.SpeechRecognition ||
@@ -462,80 +565,124 @@ const SpeechRecognition =
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
+
   recognition.lang = "es-CO";
-  recognition.continuous = false;
+  recognition.continuous = true;
   recognition.interimResults = false;
 
   recognition.onstart = () => {
-    listening = true;
+    isListening = true;
+    recognitionEnded = false;
     core.classList.add("active");
-    setStatus("ESCUCHANDO", "Habla ahora");
+
+    status("ESCUCHANDO", "Habla ahora. Suelta para enviar.");
+    instruction.textContent = "SUELTA PARA ENVIAR";
   };
 
   recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    const answer = chatPro(transcript);
-
-    saveMemory("assistant", answer);
-    speak(answer);
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (event.results[i].isFinal) {
+        pendingText += event.results[i][0].transcript + " ";
+      }
+    }
   };
 
   recognition.onerror = (event) => {
-    listening = false;
-    core.classList.remove("active");
-
     if (event.error === "not-allowed") {
-      setStatus("MICRÓFONO BLOQUEADO", "Permite el acceso al micrófono en Safari.");
+      status("MICRÓFONO BLOQUEADO", "Permite el micrófono en Safari.");
     } else if (event.error === "no-speech") {
-      setStatus("NO TE ESCUCHÉ", "Pulsa el micrófono e inténtalo otra vez.");
-    } else {
-      setStatus("ERROR DE RECONOCIMIENTO", "Intenta iniciar la escucha de nuevo.");
+      status("NO TE ESCUCHÉ", "Inténtalo otra vez.");
+    } else if (event.error !== "aborted") {
+      status("ERROR DE VOZ", "Intenta nuevamente.");
     }
   };
 
   recognition.onend = () => {
-    listening = false;
+    isListening = false;
+    recognitionEnded = true;
     core.classList.remove("active");
+    voiceButton.classList.remove("holding");
 
-    if (!speaking) {
-      setStatus("SISTEMA PREPARADO", "Pulsa el micrófono para hablar");
+    if (pendingText.trim()) {
+      const received = pendingText.trim();
+      pendingText = "";
+
+      const response = chatPro(received);
+      saveMemory("assistant", response);
+      speak(response);
+    } else if (!isSpeaking) {
+      status("SISTEMA PREPARADO", "Mantén presionado para hablar");
+      instruction.textContent = "MANTÉN PRESIONADO PARA HABLAR";
     }
   };
 } else {
-  setStatus("VOZ NO COMPATIBLE", "Prueba AVRID desde Safari en un dispositivo compatible.");
+  status(
+    "VOZ NO COMPATIBLE",
+    "Prueba con Safari en un dispositivo compatible."
+  );
 }
 
-/* =================================
-   BOTÓN PRINCIPAL
-================================= */
+/* =====================================
+   BOTÓN ESTILO NOTA DE VOZ
+===================================== */
 
-mic.addEventListener("click", () => {
-  if (!recognition) {
-    setStatus("VOZ NO DISPONIBLE", "Este navegador no admite reconocimiento de voz.");
-    return;
+function startTalking(event) {
+  if (event) event.preventDefault();
+
+  if (!recognition || isHolding || isListening) return;
+
+  if (isSpeaking) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    core.classList.remove("speaking");
   }
 
-  if (listening) {
-    recognition.stop();
-    return;
-  }
+  pendingText = "";
+  isHolding = true;
 
-  window.speechSynthesis.cancel();
+  voiceButton.classList.add("holding");
+  status("PREPARANDO MICRÓFONO", "Comenzando escucha...");
 
   try {
     recognition.start();
   } catch (error) {
-    setStatus("ESPERA UN MOMENTO", "El sistema de voz se está preparando.");
+    isHolding = false;
+    voiceButton.classList.remove("holding");
+    status("NO SE PUDO INICIAR", "Espera un momento e inténtalo otra vez.");
   }
-});
+}
 
-/* =================================
+function stopTalking(event) {
+  if (event) event.preventDefault();
+
+  if (!isHolding) return;
+
+  isHolding = false;
+  voiceButton.classList.remove("holding");
+
+  if (recognition && isListening) {
+    status("PROCESANDO MENSAJE", "Preparando respuesta...");
+    instruction.textContent = "PROCESANDO...";
+    recognition.stop();
+  }
+}
+
+voiceButton.addEventListener("pointerdown", startTalking);
+voiceButton.addEventListener("pointerup", stopTalking);
+voiceButton.addEventListener("pointercancel", stopTalking);
+voiceButton.addEventListener("contextmenu", event => event.preventDefault());
+
+/* =====================================
    INICIO
-================================= */
+===================================== */
 
-window.speechSynthesis?.getVoices();
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+}
 
-setStatus("SISTEMA PREPARADO", "ChatPro está listo para escucharte");
+status("SISTEMA PREPARADO", "ChatPro está listo");
 </script>
 </body>
 </html>
+
+
