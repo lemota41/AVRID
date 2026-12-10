@@ -485,6 +485,8 @@ function startListening() {
 
             setStatus("INICIANDO MICRÓFONO",
                 "Preparando reconocimiento de voz...");
+        
+            startMeter();
 
         } catch (error) {
             setStatus("ERROR AL INICIAR",
