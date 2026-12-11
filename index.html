@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>AVRID 2.1</title>
+<meta name="theme-color" content="#050505">
+<title>AVRID 2.2</title>
 
 <style>
 * {
@@ -16,100 +16,87 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at center, #260909 0%, #100707 42%, #050505 100%);
+    background: radial-gradient(circle, #240707, #080808 70%);
     color: white;
     font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
 }
 
 .app {
-    width: 100%;
-    max-width: 500px;
     min-height: 100vh;
-    padding: 35px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+    padding: 45px 20px 25px;
     text-align: center;
 }
 
-header {
-    margin-top: 20px;
-}
-
 .logo {
-    color: #ff3030;
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 900;
-    letter-spacing: 9px;
-    text-shadow: 0 0 20px #ff0000;
+    letter-spacing: 10px;
+    color: #ff2525;
+    text-shadow: 0 0 25px red;
 }
 
 .version {
-    color: #8e5555;
+    color: #9b5555;
     font-size: 11px;
     letter-spacing: 4px;
     margin-top: 8px;
 }
 
 .core {
-    width: 210px;
-    height: 210px;
+    width: 205px;
+    height: 205px;
+    border: 2px solid #641515;
     border-radius: 50%;
-    border: 2px solid #8c1717;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 30px #700000, inset 0 0 35px #350000;
-    transition: 0.2s;
+    box-shadow: 0 0 30px #450000;
+    transition: .3s;
 }
 
 .core-inner {
     width: 145px;
     height: 145px;
     border-radius: 50%;
-    border: 2px solid #ff3030;
-    background: radial-gradient(circle, #5c0909, #130303);
-    box-shadow: 0 0 35px #ff0000;
+    border: 2px solid #a51b1b;
+    background: radial-gradient(circle, #500909, #100303);
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.core-icon {
     font-size: 55px;
-    color: #ff4545;
+    color: #ff3333;
 }
 
 .core.active {
-    border-color: #ff3030;
-    box-shadow: 0 0 65px #ff0000, inset 0 0 45px #8c0000;
-    animation: pulse 1s infinite alternate;
+    border-color: #ff2929;
+    box-shadow: 0 0 65px red;
+    animation: pulse 1.5s infinite alternate;
 }
 
 @keyframes pulse {
     from { transform: scale(1); }
-    to { transform: scale(1.07); }
+    to { transform: scale(1.045); }
 }
 
 .status {
-    color: #ff4444;
-    font-size: 17px;
+    margin-top: 30px;
+    font-size: 16px;
     font-weight: bold;
     letter-spacing: 3px;
-    margin-top: 30px;
+    color: #ff4444;
 }
 
 .description {
-    color: #a88c8c;
+    color: #b28d8d;
     font-size: 13px;
-    margin-top: 12px;
-    min-height: 35px;
-    line-height: 1.5;
+    line-height: 1.6;
+    margin: 12px auto;
+    max-width: 290px;
+    min-height: 42px;
     overflow-wrap: anywhere;
 }
 
@@ -117,77 +104,71 @@ header {
     width: 105px;
     height: 105px;
     border-radius: 50%;
-    border: 2px solid #ff3434;
-    background: linear-gradient(145deg, #a90000, #390000);
+    border: 2px solid #555;
+    background: #050505;
     color: white;
-    font-size: 38px;
-    box-shadow: 0 0 30px #850000;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    outline: none;
+    font-size: 40px;
+    box-shadow: 0 0 20px #111;
+    transition: .2s;
+    cursor: pointer;
 }
 
 .mic-button.active {
-    background: #ff2020;
-    box-shadow: 0 0 55px red;
-    transform: scale(0.94);
+    background: #e00000;
+    border-color: #ff4545;
+    box-shadow: 0 0 45px red;
 }
 
 .instructions {
-    color: #987777;
-    font-size: 12px;
-    letter-spacing: 1px;
     margin-top: 18px;
-}
-
-.footer {
-    color: #553b3b;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
+    font-size: 11px;
+    color: #a47777;
+    letter-spacing: 2px;
 }
 
 .meter {
-    width: 150px;
+    width: 160px;
     height: 4px;
-    background: #351010;
-    margin: 18px auto 0;
+    margin: 20px auto;
     border-radius: 10px;
+    background: #351010;
     overflow: hidden;
 }
 
 .meter-fill {
-    width: 0%;
     height: 100%;
-    background: #ff3030;
-    transition: width 0.08s;
+    width: 0%;
+    background: #ff2525;
+    transition: width .1s;
+}
+
+.footer {
+    color: #654545;
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
     <header>
         <div class="logo">AVRID</div>
-        <div class="version">VOICE SYSTEM 2.1</div>
+        <div class="version">VOICE SYSTEM 2.2</div>
     </header>
 
     <main>
         <div class="core" id="core">
-            <div class="core-inner">
-                <div class="core-icon">◉</div>
-            </div>
+            <div class="core-inner">◉</div>
         </div>
 
-        <div class="status" id="status">SISTEMA PREPARADO</div>
+        <div class="status" id="status">
+            SISTEMA PREPARADO
+        </div>
+
         <div class="description" id="description">
-            Mantén pulsado el botón para hablar.
+            Pulsa el micrófono para activar AVRID.
         </div>
 
         <div class="meter">
@@ -197,24 +178,25 @@ header {
 
     <section>
         <button class="mic-button" id="micButton"
-            aria-label="Mantener pulsado para hablar">
+            aria-label="Activar o apagar micrófono"
+            aria-pressed="false">
             🎙
         </button>
 
-        <div class="instructions">
-            MANTÉN PULSADO PARA HABLAR
+        <div class="instructions" id="instructions">
+            MICRÓFONO APAGADO
         </div>
     </section>
 
     <div class="footer">AVRID PERSONAL INTELLIGENCE</div>
-
 </div>
 
 <script>
+const button = document.getElementById("micButton");
+const core = document.getElementById("core");
 const statusText = document.getElementById("status");
 const description = document.getElementById("description");
-const core = document.getElementById("core");
-const micButton = document.getElementById("micButton");
+const instructions = document.getElementById("instructions");
 const meterFill = document.getElementById("meterFill");
 
 const SpeechRecognition =
@@ -222,23 +204,33 @@ const SpeechRecognition =
     window.webkitSpeechRecognition;
 
 let recognition = null;
-let holding = false;
-let started = false;
-let finalTranscript = "";
+let active = false;
+let starting = false;
+let speaking = false;
+let restartTimer = null;
 let audioStream = null;
 let audioContext = null;
 let analyser = null;
 let meterFrame = null;
-let stopRequested = false;
 
-function setStatus(title, message) {
+function status(title, message) {
     statusText.textContent = title;
     description.textContent = message;
 }
 
+function updateButton() {
+    button.classList.toggle("active", active);
+    core.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+
+    instructions.textContent = active
+        ? "MICRÓFONO ENCENDIDO · PULSA PARA APAGAR"
+        : "MICRÓFONO APAGADO";
+}
+
 function speak(message) {
     if (!("speechSynthesis" in window)) {
-        setStatus("RESPUESTA", message);
+        status("VOZ NO DISPONIBLE", message);
         return;
     }
 
@@ -246,84 +238,216 @@ function speak(message) {
 
     const utterance = new SpeechSynthesisUtterance(message);
     utterance.lang = "es-CO";
-    utterance.rate = 0.94;
+    utterance.rate = 0.93;
     utterance.pitch = 0.85;
 
     const voices = window.speechSynthesis.getVoices();
 
-    const preferred = voices.find(v =>
-        /jorge|diego|pablo|andres|andrés|enrique|male|mascul/i.test(v.name)
-        && v.lang.toLowerCase().startsWith("es")
-    );
+    const spanishVoice =
+        voices.find(v => v.lang.toLowerCase() === "es-co") ||
+        voices.find(v => v.lang.toLowerCase().startsWith("es"));
 
-    const spanish = voices.find(v =>
-        v.lang.toLowerCase().startsWith("es-co")
-    ) || voices.find(v =>
-        v.lang.toLowerCase().startsWith("es")
-    );
-
-    if (preferred) {
-        utterance.voice = preferred;
-    } else if (spanish) {
-        utterance.voice = spanish;
+    if (spanishVoice) {
+        utterance.voice = spanishVoice;
     }
 
     utterance.onstart = () => {
-        setStatus("AVRID HABLANDO", message);
+        speaking = true;
+        status("AVRID HABLANDO", message);
     };
 
     utterance.onend = () => {
-        setStatus("SISTEMA PREPARADO", "Mantén pulsado para hablar.");
+        speaking = false;
+
+        if (active) {
+            status("AVRID ESCUCHANDO",
+                "El micrófono sigue activo. Puedes hablar.");
+        } else {
+            status("SISTEMA PREPARADO",
+                "Pulsa el micrófono para comenzar.");
+        }
+    };
+
+    utterance.onerror = () => {
+        speaking = false;
+        if (active) {
+            status("AVRID ACTIVO", "Puedes continuar hablando.");
+        }
     };
 
     window.speechSynthesis.speak(utterance);
 }
 
-function respond(text) {
-    const message = text.toLowerCase().trim();
+function respond(transcript) {
+    const text = transcript.toLowerCase().trim();
 
-    if (!message) {
-        setStatus("SIN VOZ DETECTADA", "No recibí palabras. Inténtalo otra vez.");
-        return;
-    }
+    if (!text) return;
 
-    setStatus("VOZ DETECTADA", "Reconocido: " + text);
+    status("VOZ RECONOCIDA", transcript);
 
-    let answer = "";
+    let answer;
 
-    if (message.includes("hola")) {
+    if (text.includes("hola")) {
         answer = "Hola. AVRID está en línea. ¿En qué puedo ayudarte?";
-    } else if (message.includes("cómo estás") || message.includes("como estas")) {
-        answer = "Todos mis sistemas están preparados y funcionando.";
-    } else if (message.includes("tu nombre") || message.includes("quién eres")) {
-        answer = "Soy AVRID, tu asistente personal.";
-    } else if (message.includes("hora")) {
-        answer = "La hora actual es " +
+    }
+    else if (text.includes("cómo estás") ||
+             text.includes("como estas")) {
+        answer = "Todos mis sistemas están preparados. Gracias por preguntar.";
+    }
+    else if (text.includes("quién eres") ||
+             text.includes("quien eres")) {
+        answer = "Soy AVRID, tu asistente personal de voz.";
+    }
+    else if (text.includes("qué hora") ||
+             text.includes("que hora")) {
+        answer = "Son las " +
             new Date().toLocaleTimeString("es-CO", {
                 hour: "2-digit",
                 minute: "2-digit"
             });
-    } else if (message.includes("fecha") || message.includes("día es hoy")) {
+    }
+    else if (text.includes("fecha") ||
+             text.includes("qué día") ||
+             text.includes("que dia")) {
         answer = "Hoy es " +
             new Date().toLocaleDateString("es-CO", {
                 weekday: "long",
                 day: "numeric",
                 month: "long"
             });
-    } else if (message.includes("calendario")) {
-        answer = "Voy a intentar abrir tu calendario.";
+    }
+    else if (text.includes("ayuda")) {
+        answer = "Puedo responder comandos básicos, decirte la hora y la fecha. Todavía no tengo conectado un modelo de inteligencia artificial avanzado.";
+    }
+    else if (text.includes("apaga el micrófono") ||
+             text.includes("apaga el microfono")) {
+        answer = "De acuerdo. Voy a apagar el micrófono.";
         speak(answer);
-        setTimeout(() => {
-            window.location.href = "calshow:";
-        }, 1200);
+        setTimeout(() => setActive(false), 1800);
         return;
-    } else if (message.includes("ayuda")) {
-        answer = "Puedo responder algunos comandos básicos, decirte la hora y abrir tu calendario.";
-    } else {
-        answer = "He reconocido tu mensaje, pero todavía no tengo conectado un modelo de inteligencia artificial avanzado.";
+    }
+    else {
+        answer = "He reconocido lo que dijiste: " + transcript +
+            ". Todavía no tengo conectado un modelo de inteligencia artificial para responder preguntas generales.";
     }
 
     speak(answer);
+}
+
+function createRecognition() {
+    if (!SpeechRecognition) {
+        status("RECONOCIMIENTO NO DISPONIBLE",
+            "Este navegador no ofrece reconocimiento de voz compatible.");
+        return null;
+    }
+
+    const engine = new SpeechRecognition();
+
+    engine.lang = "es-CO";
+    engine.continuous = true;
+    engine.interimResults = true;
+    engine.maxAlternatives = 1;
+
+    engine.onstart = () => {
+        starting = false;
+
+        if (active) {
+            status("AVRID ESCUCHANDO",
+                "Te escucho. Habla cuando quieras.");
+        }
+    };
+
+    engine.onresult = (event) => {
+        let finalText = "";
+        let interimText = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const result = event.results[i];
+
+            if (result.isFinal) {
+                finalText += result[0].transcript;
+            } else {
+                interimText += result[0].transcript;
+            }
+        }
+
+        if (interimText.trim()) {
+            status("ESCUCHANDO VOZ", interimText);
+        }
+
+        if (finalText.trim()) {
+            respond(finalText.trim());
+        }
+    };
+
+    engine.onerror = (event) => {
+        starting = false;
+
+        if (event.error === "not-allowed" ||
+            event.error === "service-not-allowed") {
+            setActive(false);
+            status("PERMISO DENEGADO",
+                "Revisa el permiso del micrófono en Safari.");
+        }
+        else if (event.error === "audio-capture") {
+            setActive(false);
+            status("ERROR DE AUDIO",
+                "No se pudo acceder al micrófono.");
+        }
+        else if (event.error === "network") {
+            status("ERROR DE CONEXIÓN",
+                "El reconocimiento de voz necesita conexión o el servicio no está disponible.");
+        }
+        else if (event.error === "no-speech") {
+            status("AVRID ACTIVO",
+                "No detecté voz. Puedes volver a hablar.");
+        }
+    };
+
+    engine.onend = () => {
+        starting = false;
+
+        if (active && !speaking) {
+            clearTimeout(restartTimer);
+
+            restartTimer = setTimeout(() => {
+                if (active) startRecognition();
+            }, 600);
+        }
+        else if (active) {
+            clearTimeout(restartTimer);
+
+            restartTimer = setTimeout(() => {
+                if (active) startRecognition();
+            }, 700);
+        }
+    };
+
+    return engine;
+}
+
+function startRecognition() {
+    if (!active || starting) return;
+
+    if (!recognition) {
+        recognition = createRecognition();
+    }
+
+    if (!recognition) return;
+
+    try {
+        starting = true;
+        recognition.start();
+    } catch (error) {
+        starting = false;
+
+        if (active) {
+            clearTimeout(restartTimer);
+            restartTimer = setTimeout(() => {
+                if (active) startRecognition();
+            }, 1000);
+        }
+    }
 }
 
 function stopMeter() {
@@ -347,13 +471,15 @@ function stopMeter() {
 
 async function startMeter() {
     try {
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) return;
+
         audioStream = await navigator.mediaDevices.getUserMedia({
             audio: true
         });
 
-        if (!holding) {
-            audioStream.getTracks().forEach(track => track.stop());
-            audioStream = null;
+        if (!active) {
+            stopMeter();
             return;
         }
 
@@ -362,16 +488,17 @@ async function startMeter() {
 
         await audioContext.resume();
 
-        const source = audioContext.createMediaStreamSource(audioStream);
+        const source =
+            audioContext.createMediaStreamSource(audioStream);
+
         analyser = audioContext.createAnalyser();
         analyser.fftSize = 256;
-
         source.connect(analyser);
 
         const data = new Uint8Array(analyser.frequencyBinCount);
 
-        function updateMeter() {
-            if (!holding || !analyser) return;
+        function draw() {
+            if (!active || !analyser) return;
 
             analyser.getByteTimeDomainData(data);
 
@@ -383,175 +510,69 @@ async function startMeter() {
             }
 
             const volume = Math.sqrt(sum / data.length);
-            const level = Math.min(100, volume * 400);
+            meterFill.style.width =
+                Math.min(100, volume * 400) + "%";
 
-            meterFill.style.width = level + "%";
-            meterFrame = requestAnimationFrame(updateMeter);
+            meterFrame = requestAnimationFrame(draw);
         }
 
-        updateMeter();
+        draw();
 
     } catch (error) {
-        if (holding) {
-            setStatus("ERROR DE MICRÓFONO",
-                "No se pudo acceder al micrófono. Revisa los permisos de Safari.");
-        }
+        status("AUDIO NO DISPONIBLE",
+            "No se pudo activar el medidor del micrófono.");
     }
 }
 
-function startListening() {
-    if (holding) return;
+function setActive(value) {
+    active = value;
+    updateButton();
 
-    holding = true;
-    started = false;
-    stopRequested = false;
-    finalTranscript = "";
+    clearTimeout(restartTimer);
 
-    micButton.classList.add("active");
-    core.classList.add("active");
+    if (active) {
+        status("INICIANDO AVRID",
+            "Solicitando acceso al reconocimiento de voz...");
 
-    if (SpeechRecognition) {
-        try {
-            recognition = new SpeechRecognition();
-
-            recognition.lang = "es-CO";
-            recognition.continuous = true;
-            recognition.interimResults = true;
-
-            recognition.onstart = () => {
-                started = true;
-
-                setStatus("MICRÓFONO ACTIVO",
-                    "Te estoy escuchando...");
-
-                if (stopRequested || !holding) {
-                    recognition.stop();
-                }
-            };
-
-            recognition.onresult = (event) => {
-                let interim = "";
-
-                for (let i = event.resultIndex; i < event.results.length; i++) {
-                    const result = event.results[i];
-                    const words = result[0].transcript;
-
-                    if (result.isFinal) {
-                        finalTranscript += words + " ";
-                    } else {
-                        interim += words;
-                    }
-                }
-
-                const current = (finalTranscript + interim).trim();
-
-                if (current) {
-                    setStatus("VOZ DETECTADA", current);
-                }
-            };
-
-            recognition.onerror = (event) => {
-                if (event.error === "not-allowed" ||
-                    event.error === "service-not-allowed") {
-                    setStatus("PERMISO DENEGADO",
-                        "Permite el micrófono en los ajustes de Safari.");
-                } else if (event.error === "no-speech") {
-                    setStatus("NO SE DETECTÓ VOZ",
-                        "Habla más cerca del micrófono e inténtalo otra vez.");
-                } else {
-                    setStatus("ERROR DE RECONOCIMIENTO",
-                        "Safari no pudo reconocer el audio: " + event.error);
-                }
-            };
-
-            recognition.onend = () => {
-                started = false;
-
-                if (!holding) {
-                    micButton.classList.remove("active");
-                    core.classList.remove("active");
-                    stopMeter();
-
-                    if (finalTranscript.trim()) {
-                        respond(finalTranscript.trim());
-                    } else {
-                        setStatus("SIN TRANSCRIPCIÓN",
-                            "No se reconocieron palabras. Inténtalo otra vez.");
-                    }
-                }
-            };
-
-            recognition.start();
-
-            setStatus("INICIANDO MICRÓFONO",
-                "Preparando reconocimiento de voz...");
-        
-            startMeter();
-
-        } catch (error) {
-            setStatus("ERROR AL INICIAR",
-                "No se pudo iniciar el reconocimiento. Inténtalo de nuevo.");
+        if (!SpeechRecognition) {
+            status("NAVEGADOR NO COMPATIBLE",
+                "Safari no ofrece reconocimiento de voz en esta sesión.");
+        } else {
+            startRecognition();
         }
-
-    } else {
-        setStatus("MODO DE PRUEBA",
-            "Este navegador no ofrece reconocimiento de voz. Comprobando el micrófono...");
 
         startMeter();
-    }
-}
 
-function stopListening() {
-    if (!holding) return;
-
-    holding = false;
-    stopRequested = true;
-
-    micButton.classList.remove("active");
-    core.classList.remove("active");
-
-    if (recognition) {
-        try {
-            if (started) {
-                recognition.stop();
-            }
-        } catch (error) {
-            setStatus("SISTEMA PREPARADO",
-                "No se pudo detener el reconocimiento correctamente.");
-        }
-
-        if (!started && !finalTranscript.trim()) {
-            setStatus("SISTEMA PREPARADO",
-                "No se recibió una transcripción.");
-        }
     } else {
+        starting = false;
+
+        if (recognition) {
+            try {
+                recognition.stop();
+            } catch (error) {}
+        }
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
         stopMeter();
 
-        setStatus("PRUEBA FINALIZADA",
-            "El micrófono fue comprobado, pero este navegador no puede transcribir tu voz.");
+        status("MICRÓFONO APAGADO",
+            "Pulsa el botón para volver a activar AVRID.");
     }
 }
 
-micButton.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    startListening();
+button.addEventListener("click", () => {
+    setActive(!active);
 });
 
-micButton.addEventListener("pointerup", (event) => {
-    event.preventDefault();
-    stopListening();
-});
-
-micButton.addEventListener("pointercancel", stopListening);
-micButton.addEventListener("contextmenu", event => event.preventDefault());
+updateButton();
 
 if ("speechSynthesis" in window) {
     window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-    };
 }
 </script>
-
 </body>
 </html>
+
